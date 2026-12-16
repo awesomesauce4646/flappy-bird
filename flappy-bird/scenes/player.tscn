@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bt4xtbb4htuts"]
+
+[ext_resource type="Script" uid="uid://dg11jo1kiwy51" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://dcyv2b0gcanlv" path="res://assets/Bird1-2.png" id="2_g2els"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
+atlas = ExtResource("2_g2els")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
+atlas = ExtResource("2_g2els")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("2_g2els")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("2_g2els")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7304a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2els")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7304a"]
+size = Vector2(39.5, 28)
+
+[node name="Player" type="CharacterBody2D" unique_id=2052224998]
+motion_mode = 1
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=788415210]
+position = Vector2(34.207016, 17.646196)
+scale = Vector2(0.89978075, 0.76105654)
+sprite_frames = SubResource("SpriteFrames_7304a")
+frame_progress = 0.7676127
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=75517043]
+position = Vector2(35, 18)
+shape = SubResource("RectangleShape2D_7304a")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1052258652]
+offset = Vector2(300, 0)
+limit_top = 0
+limit_bottom = 640

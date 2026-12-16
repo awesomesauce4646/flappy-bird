@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://chexpccwh835a"]
+
+[ext_resource type="Script" uid="uid://g4yld4nwcp2h" path="res://scenes/pipes.gd" id="1_f17p0"]
+[ext_resource type="Texture2D" uid="uid://dgkd3li1vxyyo" path="res://assets/SimpleStyle1.png" id="2_3ahhd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kptrr"]
+size = Vector2(64, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prsvi"]
+atlas = ExtResource("2_3ahhd")
+region = Rect2(64, 0, 32, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7304a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_prsvi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f50c0"]
+size = Vector2(10, 200)
+
+[node name="Pipes" type="Node2D" unique_id=471037077]
+script = ExtResource("1_f17p0")
+
+[node name="TopPipe" type="StaticBody2D" parent="." unique_id=862769490]
+position = Vector2(0, -310)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPipe" unique_id=1214344712]
+shape = SubResource("RectangleShape2D_kptrr")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="TopPipe" unique_id=1237270344]
+position = Vector2(-0.49999905, 3.0517578e-05)
+scale = Vector2(1.96875, 5.0249996)
+sprite_frames = SubResource("SpriteFrames_7304a")
+flip_v = true
+
+[node name="BottomPipe" type="StaticBody2D" parent="." unique_id=1821282183]
+position = Vector2(0, 310)
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="BottomPipe" unique_id=954670043]
+position = Vector2(-0.49999905, 3.0517578e-05)
+scale = Vector2(1.96875, 5.0249996)
+sprite_frames = SubResource("SpriteFrames_7304a")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPipe" unique_id=1594361691]
+shape = SubResource("RectangleShape2D_kptrr")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=296331457]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=2013775448]
+shape = SubResource("RectangleShape2D_f50c0")
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]
