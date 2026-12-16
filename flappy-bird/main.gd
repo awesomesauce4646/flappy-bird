@@ -18,6 +18,7 @@ var can_restart = false #NEW
 @onready var borders = $Borders
 @onready var score_label = $UI/ScoreLabel #NEW
 @onready var message_label = $UI/MessageLabel #NEW
+@onready var sound = $SoundEffect
 
 func _ready() -> void: #NEW
 	player.died.connect(_on_player_died)
@@ -50,6 +51,7 @@ func spawn_icicles(x: float) -> void:
 	icicle_list.append(icicles)
 
 func _on_scored() -> void: #NEW
+	sound.play()
 	score += 1
 	score_label.text = str(score)
 

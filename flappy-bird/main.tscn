@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c5e0uus4dahka" path="res://assets/TileStyle1.png" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://dgkd3li1vxyyo" path="res://assets/SimpleStyle1.png" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://bvlwsw7navo25" path="res://assets/Background2.png" id="4_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://d1635rl2mbjw1" path="res://cash-point.mp3" id="6_7mycd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("2_h2yge")
@@ -344,3 +345,6 @@ theme_override_font_sizes/font_size = 32
 text = "press space / left mouse click to jump!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SoundEffect" type="AudioStreamPlayer2D" parent="." unique_id=1874576111]
+stream = ExtResource("6_7mycd")
