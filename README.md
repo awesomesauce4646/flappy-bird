@@ -9,7 +9,7 @@ You can play it at: https://marygoat.itch.io/flappy-bird
 
 Jump - Left Mouse Click / Space Bar
 
-
+# Extra:
 
 Made in Godot for the Advent Hack Club Program! 
 Art assets were found at: https://megacrash.itch.io/flappy-bird-assets
